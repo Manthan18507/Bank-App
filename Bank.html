@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Bank</title>
+</head>
+
+<body>
+
+    <h1>Bank Balance</h1>
+    <p>Balance: $<span id="balance">0</span></p>
+
+    <input type="number" id="amount" placeholder="Amount" />
+    <br><br>
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+
+    <script>
+        let balance = 0;
+
+        function update() {
+            document.getElementById('balance').innerText = balance.toFixed(2);
+        }
+
+        function deposit() {
+            let amt = parseFloat(document.getElementById('amount').value);
+            if (!isNaN(amt) && amt > 0) {
+                balance += amt;
+                update();
+            }
+        }
+
+        function withdraw() {
+            let amt = parseFloat(document.getElementById('amount').value);
+            if (!isNaN(amt) && amt > 0 && amt <= balance) {
+                balance -= amt;
+                update();
+            }
+        }
+
+        update();
+    </script>
+
+</body>
+
+</html>
